@@ -26,6 +26,11 @@
   <sub>One installer, about 14 MB. No account, no ads, no usage tracking.</sub>
 </p>
 
+> [!NOTE]
+> **LocalMized does not collect any data.** It runs locally, on your own PC. Your profiles, cookies, logins and proxies stay there unless you export or sync them yourself, and nothing is sent to the author. The few outside services it needs are listed under [Privacy and security](#privacy-and-security).
+>
+> LocalMized is a personal project: the first one of its author, made and published by one person.
+
 <br>
 
 <h3 align="center">One window for every profile</h3>
