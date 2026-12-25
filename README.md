@@ -132,6 +132,9 @@
 
 ## Quick start with the API
 
+> [!NOTE]
+> The API runs locally, on your own PC. `localhost` means "this computer", so the address below is the same for everyone. By default, other computers and the internet cannot reach it.
+
 Open **API & MCP**, press **Generate token**, then:
 
 ```powershell
@@ -145,7 +148,7 @@ For Claude Code, press **Copy command** on the same page and run it in a termina
 <summary><b>API addresses</b></summary>
 <br>
 
-All addresses start with `http://localhost:9695/api/v1/`. Every reply is `{"success", "data", "message"}`.
+All addresses run locally, on your own PC, and start with `http://localhost:9695/api/v1/`. Every reply is `{"success", "data", "message"}`.
 
 | Area | Addresses |
 |---|---|
