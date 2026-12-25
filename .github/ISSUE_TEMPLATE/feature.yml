@@ -1,14 +1,14 @@
-name: Feature request · Đề xuất tính năng
-description: Suggest an improvement · Góp ý cải tiến
+name: Feature request
+description: Suggest an improvement
 labels: [enhancement]
 body:
   - type: textarea
     id: need
     attributes:
-      label: What do you want to do? · Bạn muốn làm gì?
+      label: What do you want to do?
     validations:
       required: true
   - type: textarea
     id: idea
     attributes:
-      label: How should it work? · Nên hoạt động thế nào?
+      label: How should it work?

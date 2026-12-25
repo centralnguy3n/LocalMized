@@ -11,7 +11,7 @@
 
 <p align="center">
   <a href="https://github.com/centralnguy3n/LocalMized/releases/latest"><img alt="Windows x64" src="https://img.shields.io/badge/Windows-x64-D97757?style=flat-square&labelColor=27272A"></a>
-  <a href="https://github.com/centralnguy3n/LocalMized/releases"><img alt="Latest version" src="https://img.shields.io/badge/version-3.1.8%20Beta-D97757?style=flat-square&labelColor=27272A"></a>
+  <a href="https://github.com/centralnguy3n/LocalMized/releases"><img alt="Latest version" src="https://img.shields.io/badge/version-3.1.9%20Beta-D97757?style=flat-square&labelColor=27272A"></a>
   <a href="LICENSE"><img alt="Free to use" src="https://img.shields.io/badge/price-free-D97757?style=flat-square&labelColor=27272A"></a>
   <a href="#api-and-mcp"><img alt="Local API and MCP" src="https://img.shields.io/badge/automation-API%20%2B%20MCP-D97757?style=flat-square&labelColor=27272A"></a>
   <a href="https://github.com/centralnguy3n/LocalMized/discussions"><img alt="Discussions" src="https://img.shields.io/badge/community-Discussions-D97757?style=flat-square&labelColor=27272A"></a>
@@ -111,10 +111,10 @@
 
 | | |
 |---|---|
-| **Version** | 3.1.8 Beta |
+| **Version** | 3.1.9 Beta |
 | **Build date** | 25 December 2026 |
 | **System** | Windows 64-bit, tested on Windows 11 |
-| **Installer** | `LocalMized.exe`, 14.3 MB |
+| **Installer** | `LocalMized.exe`, 14.4 MB |
 | **Disk space** | About 25 MB for LocalMized and 455 MB for Chromium, plus your profiles |
 | **Browser** | Latest stable Chrome for Testing from Google (159.0.8154.112 on the build date) |
 | **Proxies** | HTTP, HTTPS, SOCKS5 |
@@ -133,7 +133,8 @@
    ```
 
 3. Run it. LocalMized is not code-signed yet, so Windows may show **Windows protected your PC**. If the SHA-256 matches, choose **More info**, then **Run anyway**.
-4. On the first run, LocalMized downloads Chromium from Google. Wait until it is ready, then press **New profile**.
+4. Keep the suggested folder, or press **Browse...** to choose another one. In a folder of your own choice, LocalMized also keeps Chromium, your profiles, settings and logs. It must be on a fixed drive of your PC.
+5. On the first run, LocalMized downloads Chromium from Google. Wait until it is ready, then press **New profile**.
 
 ## Quick start with the API
 
@@ -176,7 +177,9 @@ All addresses run locally, on your own PC, and start with `http://localhost:9695
 - **Which Windows do I need?** 64-bit Windows. It is tested on Windows 11.
 - **How do I get a new version?** Download it from [Releases](https://github.com/centralnguy3n/LocalMized/releases) and run it. LocalMized does not update itself. To be told by GitHub, choose **Watch**, **Custom**, then **Releases**.
 - **Is it open source?** No. This repository holds the installer, the documentation and the issue tracker. The source code is not public.
-- **Where is my data?** On your PC. Nothing is sent to the author.
+- **Where is my data?** On your PC, in `%LOCALAPPDATA%\LocalMized`, or in the install folder if you chose your own. Nothing is sent to the author.
+- **Can I change the folder later?** An update stays in the same folder. To move only the profiles, open **Settings**, **Data & connection**, **Move to another folder**.
+- **What does uninstalling remove?** LocalMized and its Chromium. Your profiles stay on your PC.
 - **Can a website still notice changed fingerprint values?** Yes, a strict site can. The default keeps most values real.
 - **I forgot the password of an exported file. Can you open it?** No. Nobody can open the file without its password.
 - **Can I use the API over the internet?** Use a VPN. Do not open the port on your router, because the token is sent unencrypted.
