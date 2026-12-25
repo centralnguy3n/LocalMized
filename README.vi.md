@@ -20,6 +20,7 @@
   <a href="LICENSE"><img alt="Miễn phí" src="https://img.shields.io/badge/price-free-D97757?style=flat-square&labelColor=27272A"></a>
   <a href="#api-and-mcp"><img alt="API nội bộ và MCP" src="https://img.shields.io/badge/automation-API%20%2B%20MCP-D97757?style=flat-square&labelColor=27272A"></a>
   <a href="https://github.com/centralnguy3n/LocalMized/discussions"><img alt="Thảo luận" src="https://img.shields.io/badge/community-Discussions-D97757?style=flat-square&labelColor=27272A"></a>
+  <a href="https://t.me/localmized"><img alt="Telegram" src="https://img.shields.io/badge/Telegram-localmized-D97757?style=flat-square&logo=telegram&logoColor=white&labelColor=27272A"></a>
 </p>
 
 <p align="center">
@@ -176,6 +177,7 @@ Chỉ dùng LocalMized với tài khoản của bạn hoặc tài khoản bạn 
 
 - **Hỏi đáp và góp ý:** [Discussions](https://github.com/centralnguy3n/LocalMized/discussions)
 - **Báo lỗi:** [Issues](https://github.com/centralnguy3n/LocalMized/issues/new/choose)
+- **Telegram:** [t.me/localmized](https://t.me/localmized)
 
 ## Giấy phép
 

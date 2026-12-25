@@ -20,6 +20,7 @@
   <a href="LICENSE"><img alt="Free to use" src="https://img.shields.io/badge/price-free-D97757?style=flat-square&labelColor=27272A"></a>
   <a href="#api-and-mcp"><img alt="Local API and MCP" src="https://img.shields.io/badge/automation-API%20%2B%20MCP-D97757?style=flat-square&labelColor=27272A"></a>
   <a href="https://github.com/centralnguy3n/LocalMized/discussions"><img alt="Discussions" src="https://img.shields.io/badge/community-Discussions-D97757?style=flat-square&labelColor=27272A"></a>
+  <a href="https://t.me/localmized"><img alt="Telegram" src="https://img.shields.io/badge/Telegram-localmized-D97757?style=flat-square&logo=telegram&logoColor=white&labelColor=27272A"></a>
 </p>
 
 <p align="center">
@@ -176,6 +177,7 @@ Use LocalMized only with accounts that you own or are allowed to manage, and fol
 
 - **Questions and ideas:** [Discussions](https://github.com/centralnguy3n/LocalMized/discussions)
 - **Bugs:** [Issues](https://github.com/centralnguy3n/LocalMized/issues/new/choose)
+- **Telegram:** [t.me/localmized](https://t.me/localmized)
 
 ## License
 
