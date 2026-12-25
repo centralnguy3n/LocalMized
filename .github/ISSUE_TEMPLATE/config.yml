@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Questions and ideas · Hỏi đáp
+    url: https://github.com/centralnguy3n/LocalMized/discussions
+    about: Ask the community · Hỏi cộng đồng
+  - name: Security problem · Lỗ hổng bảo mật
+    url: https://github.com/centralnguy3n/LocalMized/security/advisories/new
+    about: Report it privately · Báo riêng cho tác giả

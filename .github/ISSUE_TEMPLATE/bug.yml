@@ -1,0 +1,48 @@
+name: Bug report · Báo lỗi
+description: Something does not work · Có phần không hoạt động
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Do not post cookies, proxy accounts, exported profiles or your access token.** Hide them in screenshots too.
+        **Không đăng cookies, tài khoản proxy, file profile đã xuất hay access token.** Che cả trong ảnh chụp.
+  - type: input
+    id: version
+    attributes:
+      label: LocalMized version · Phiên bản
+      placeholder: "3.1.5"
+    validations:
+      required: true
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version · Phiên bản Windows
+      placeholder: Windows 11
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: What did you do? · Bạn đã làm gì?
+      placeholder: "1. …\n2. …"
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What happened, and what did you expect? · Kết quả ra sao, bạn mong đợi gì?
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Error text or screenshot · Nội dung lỗi hoặc ảnh chụp
+      description: The Log page shows recent errors. · Trang Log hiện các lỗi gần đây.
+  - type: checkboxes
+    id: private
+    attributes:
+      label: Private data · Dữ liệu riêng tư
+      options:
+        - label: I removed all cookies, proxy accounts and tokens. · Tôi đã xóa hết cookies, tài khoản proxy và token.
+          required: true
