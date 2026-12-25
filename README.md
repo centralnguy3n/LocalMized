@@ -11,7 +11,7 @@
 
 <p align="center">
   <a href="https://github.com/centralnguy3n/LocalMized/releases/latest"><img alt="Windows x64" src="https://img.shields.io/badge/Windows-x64-D97757?style=flat-square&labelColor=27272A"></a>
-  <a href="https://github.com/centralnguy3n/LocalMized/releases"><img alt="Latest version" src="https://img.shields.io/github/v/release/centralnguy3n/LocalMized?include_prereleases&style=flat-square&label=version&color=D97757&labelColor=27272A"></a>
+  <a href="https://github.com/centralnguy3n/LocalMized/releases"><img alt="Latest version" src="https://img.shields.io/badge/version-3.1.7%20Beta-D97757?style=flat-square&labelColor=27272A"></a>
   <a href="LICENSE"><img alt="Free to use" src="https://img.shields.io/badge/price-free-D97757?style=flat-square&labelColor=27272A"></a>
   <a href="#api-and-mcp"><img alt="Local API and MCP" src="https://img.shields.io/badge/automation-API%20%2B%20MCP-D97757?style=flat-square&labelColor=27272A"></a>
   <a href="https://github.com/centralnguy3n/LocalMized/discussions"><img alt="Discussions" src="https://img.shields.io/badge/community-Discussions-D97757?style=flat-square&labelColor=27272A"></a>
@@ -101,6 +101,22 @@
 - **Desktop shortcuts:** open one profile directly from the desktop.
 - **Chromium set up for you:** LocalMized downloads it from Google on the first run and tells you when a new version is out.
 - **Dark and light theme.**
+
+## Current version
+
+| | |
+|---|---|
+| **Version** | 3.1.7 Beta |
+| **Build date** | 25 December 2026 |
+| **System** | Windows 64-bit, tested on Windows 11 |
+| **Installer** | `LocalMized.exe`, 14.3 MB |
+| **Disk space** | About 25 MB for LocalMized and 455 MB for Chromium, plus your profiles |
+| **Browser** | Latest stable Chrome for Testing from Google (159.0.8154.112 on the build date) |
+| **Proxies** | HTTP, HTTPS, SOCKS5 |
+| **Automation** | 31 API addresses, 40 MCP tools |
+| **Encryption of exported files** | XChaCha20-Poly1305, with a key made from your password (PBKDF2, 600,000 rounds) |
+| **Activity log** | Kept for 15 days on your PC |
+| **Price** | Free |
 
 ## Install
 
