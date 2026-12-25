@@ -11,7 +11,7 @@
 
 <p align="center">
   <a href="https://github.com/centralnguy3n/LocalMized/releases/latest"><img alt="Windows x64" src="https://img.shields.io/badge/Windows-x64-D97757?style=flat-square&labelColor=27272A"></a>
-  <a href="https://github.com/centralnguy3n/LocalMized/releases"><img alt="Latest version" src="https://img.shields.io/badge/version-3.1.7%20Beta-D97757?style=flat-square&labelColor=27272A"></a>
+  <a href="https://github.com/centralnguy3n/LocalMized/releases"><img alt="Latest version" src="https://img.shields.io/badge/version-3.1.8%20Beta-D97757?style=flat-square&labelColor=27272A"></a>
   <a href="LICENSE"><img alt="Free to use" src="https://img.shields.io/badge/price-free-D97757?style=flat-square&labelColor=27272A"></a>
   <a href="#api-and-mcp"><img alt="Local API and MCP" src="https://img.shields.io/badge/automation-API%20%2B%20MCP-D97757?style=flat-square&labelColor=27272A"></a>
   <a href="https://github.com/centralnguy3n/LocalMized/discussions"><img alt="Discussions" src="https://img.shields.io/badge/community-Discussions-D97757?style=flat-square&labelColor=27272A"></a>
@@ -106,7 +106,7 @@
 
 | | |
 |---|---|
-| **Version** | 3.1.7 Beta |
+| **Version** | 3.1.8 Beta |
 | **Build date** | 25 December 2026 |
 | **System** | Windows 64-bit, tested on Windows 11 |
 | **Installer** | `LocalMized.exe`, 14.3 MB |
