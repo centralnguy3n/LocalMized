@@ -1,5 +1,6 @@
 <p align="center">
-  <b>English</b> · <a href="README.vi.md">Tiếng Việt</a>
+  <a href="README.md"><img alt="English" src="https://img.shields.io/badge/English-D97757?style=for-the-badge"></a>
+  <a href="README.vi.md"><img alt="Tiếng Việt" src="https://img.shields.io/badge/Ti%E1%BA%BFng%20Vi%E1%BB%87t-27272A?style=for-the-badge"></a>
 </p>
 
 <p align="center">
