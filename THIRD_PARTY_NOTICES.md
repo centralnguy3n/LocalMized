@@ -2,7 +2,7 @@
 
 LocalMized contains the open-source libraries below. Each one keeps its own license.
 
-Chromium is not part of the installer. LocalMized downloads it from Google (Chrome for Testing) on the first run.
+Chromium is not part of the installer. On the first run, LocalMized downloads a modified build of [Chromium](https://www.chromium.org) from the Releases of this repository, and Widevine from Google. Chromium keeps its own licenses, listed at `chrome://credits`.
 
 | Library | Version | License |
 |---|---|---|

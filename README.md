@@ -11,7 +11,7 @@
 
 <p align="center">
   <a href="https://github.com/centralnguy3n/LocalMized/releases/latest"><img alt="Windows x64" src="https://img.shields.io/badge/Windows-x64-D97757?style=flat-square&labelColor=27272A"></a>
-  <a href="https://github.com/centralnguy3n/LocalMized/releases"><img alt="Latest version" src="https://img.shields.io/badge/version-3.2.5%20Beta-D97757?style=flat-square&labelColor=27272A"></a>
+  <a href="https://github.com/centralnguy3n/LocalMized/releases"><img alt="Latest version" src="https://img.shields.io/badge/version-3.2.6%20Beta-D97757?style=flat-square&labelColor=27272A"></a>
   <a href="LICENSE"><img alt="Free to use" src="https://img.shields.io/badge/price-free-D97757?style=flat-square&labelColor=27272A"></a>
   <a href="#api-and-mcp"><img alt="Local API and MCP" src="https://img.shields.io/badge/automation-API%20%2B%20MCP-D97757?style=flat-square&labelColor=27272A"></a>
   <a href="https://github.com/centralnguy3n/LocalMized/discussions"><img alt="Discussions" src="https://img.shields.io/badge/community-Discussions-D97757?style=flat-square&labelColor=27272A"></a>
@@ -104,19 +104,19 @@
 - **Recycle Bin:** deleted profiles can be restored.
 - **Private server:** keep encrypted copies of your profiles on another PC of yours that runs LocalMized.
 - **Desktop shortcuts:** open one profile directly from the desktop.
-- **Chromium set up for you:** LocalMized downloads it from Google on the first run and tells you when a new version is out.
+- **Chromium set up for you:** LocalMized downloads its own Chromium build on the first run and tells you when a new version is out.
 - **Dark and light theme.**
 
 ## Current version
 
 | | |
 |---|---|
-| **Version** | 3.2.5 Beta |
-| **Build date** | 27 December 2026 |
+| **Version** | 3.2.6 Beta |
+| **Build date** | 29 December 2026 |
 | **System** | Windows 64-bit, tested on Windows 11 |
-| **Installer** | `LocalMized.exe`, 14.7 MB |
-| **Disk space** | About 25 MB for LocalMized and 455 MB for Chromium, plus your profiles |
-| **Browser** | Latest stable Chrome for Testing from Google |
+| **Installer** | `LocalMized.exe`, 14.5 MB |
+| **Disk space** | About 25 MB for LocalMized and 525 MB for Chromium, plus your profiles |
+| **Browser** | LocalMized build of Chromium 159.0.8154.112, from the [Releases](https://github.com/centralnguy3n/LocalMized/releases/tag/core) of this repository |
 | **Proxies** | HTTP, HTTPS, SOCKS5 |
 | **Automation** | 31 API addresses, 40 MCP tools |
 | **Encryption of exported files** | XChaCha20-Poly1305, with a key made from your password (PBKDF2, 600,000 rounds) |
@@ -134,7 +134,7 @@
 
 3. Run it. LocalMized is not code-signed yet, so Windows may show **Windows protected your PC**. If the SHA-256 matches, choose **More info**, then **Run anyway**.
 4. Keep the suggested folder, or press **Browse...** to choose another one. In a folder of your own choice, LocalMized also keeps Chromium, your profiles, settings and logs. It must be on a fixed drive of your PC.
-5. On the first run, LocalMized downloads Chromium from Google. Wait until it is ready, then press **New profile**.
+5. On the first run, LocalMized downloads its Chromium build from this repository. Wait until it is ready, then press **New profile**.
 
 ## Quick start with the API
 
@@ -189,7 +189,7 @@ All addresses run locally, on your own PC, and start with `http://localhost:9695
 ## Privacy and security
 
 - **Kept on your PC:** the profile list, proxies and settings are protected with your Windows account.
-- **No tracking:** LocalMized sends no usage data. It connects to Google for Chromium and extensions, to `ipwho.is`, `ip-api.com` or `ipinfo.io` to find the country and time zone of a connection, to the proxies you add, and to your own private server if you set one up.
+- **No tracking:** LocalMized sends no usage data. It connects to GitHub for Chromium, to Google for Widevine and extensions, to `ipwho.is`, `ip-api.com` or `ipinfo.io` to find the country and time zone of a connection, to the proxies you add, and to your own private server if you set one up.
 - **Keep secrets private:** never post cookies, proxy accounts, exported profiles or your access token in an issue.
 - **Found a security problem?** Report it privately as described in [SECURITY.md](SECURITY.md).
 
