@@ -116,7 +116,7 @@
 | **System** | Windows 64-bit, tested on Windows 11 |
 | **Installer** | `LocalMized.exe`, 14.5 MB |
 | **Disk space** | About 25 MB for LocalMized and 525 MB for Chromium, plus your profiles |
-| **Browser** | LocalMized build of Chromium 159.0.8154.112, from the [Releases](https://github.com/centralnguy3n/LocalMized/releases/tag/core) of this repository |
+| **Browser** | LocalMized build of Chromium 160.0.8195.45, from the [Releases](https://github.com/centralnguy3n/LocalMized/releases/tag/core) of this repository |
 | **Proxies** | HTTP, HTTPS, SOCKS5 |
 | **Automation** | 31 API addresses, 40 MCP tools |
 | **Encryption of exported files** | XChaCha20-Poly1305, with a key made from your password (PBKDF2, 600,000 rounds) |
