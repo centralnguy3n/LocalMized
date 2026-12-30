@@ -11,7 +11,7 @@
 
 <p align="center">
   <a href="https://github.com/centralnguy3n/LocalMized/releases/latest"><img alt="Windows x64" src="https://img.shields.io/badge/Windows-x64-D97757?style=flat-square&labelColor=27272A"></a>
-  <a href="https://github.com/centralnguy3n/LocalMized/releases"><img alt="Latest version" src="https://img.shields.io/badge/version-3.3.0%20Beta-D97757?style=flat-square&labelColor=27272A"></a>
+  <a href="https://github.com/centralnguy3n/LocalMized/releases"><img alt="Latest version" src="https://img.shields.io/badge/version-3.3.1%20Beta-D97757?style=flat-square&labelColor=27272A"></a>
   <a href="LICENSE"><img alt="Free to use" src="https://img.shields.io/badge/price-free-D97757?style=flat-square&labelColor=27272A"></a>
   <a href="#api-and-mcp"><img alt="Local API and MCP" src="https://img.shields.io/badge/automation-API%20%2B%20MCP-D97757?style=flat-square&labelColor=27272A"></a>
   <a href="https://github.com/centralnguy3n/LocalMized/discussions"><img alt="Discussions" src="https://img.shields.io/badge/community-Discussions-D97757?style=flat-square&labelColor=27272A"></a>
@@ -70,7 +70,7 @@
 
 <p align="center">
   Create, open and control profiles from your own scripts, or let <b>Claude Code</b>, <b>Codex</b> and other MCP apps do it.<br>
-  33 API addresses and 42 MCP tools, only on your PC by default and always behind an access token.
+  35 API addresses and 46 MCP tools, only on your PC by default and always behind an access token.
 </p>
 
 <p align="center">
@@ -99,6 +99,8 @@
 
 ## What else is inside
 
+- **Many at once:** create profiles from a list or from rows copied from Excel, edit names, proxies, tags and notes together, and place the open windows side by side.
+- **From GPM Login:** import the names, proxies, groups and notes of your profiles.
 - **Extensions:** add them from the Chrome Web Store, a `.crx` or `.zip` file, or a folder, for all profiles or only some.
 - **Cookies:** import and export JSON, and import the Netscape format.
 - **Recycle Bin:** deleted profiles can be restored.
@@ -111,14 +113,14 @@
 
 | | |
 |---|---|
-| **Version** | 3.3.0 Beta |
+| **Version** | 3.3.1 Beta |
 | **Build date** | 30 December 2026 |
 | **System** | Windows 64-bit, tested on Windows 11 |
 | **Installer** | `LocalMized.exe`, 14.5 MB |
 | **Disk space** | About 25 MB for LocalMized and 790 MB for Chromium, plus your profiles |
 | **Browser** | LocalMized build of Chromium 160.0.8195.45, from the [Releases](https://github.com/centralnguy3n/LocalMized/releases/tag/core) of this repository |
 | **Proxies** | HTTP, HTTPS, SOCKS5 |
-| **Automation** | 33 API addresses, 42 MCP tools |
+| **Automation** | 35 API addresses, 46 MCP tools |
 | **Encryption of exported files** | XChaCha20-Poly1305, with a key made from your password (PBKDF2, 600,000 rounds) |
 | **Activity log** | Kept for 15 days on your PC |
 | **Price** | Free |
@@ -160,6 +162,7 @@ All addresses run locally, on your own PC, and start with `http://localhost:9695
 |---|---|
 | Profiles | `profiles` · `profiles/{id}` · `profiles/create` · `profiles/update/{id}` · `profiles/clone/{id}` · `profiles/delete/{id}` · `profiles/restore/{id}` |
 | Run | `profiles/start/{id}` · `profiles/stop/{id}` · `profiles/request/{id}` · `profiles/clear-cache/{id}` |
+| Windows | `windows/arrange` · `windows/show/{id}` |
 | Cookies | `profiles/export-cookies/{id}` · `profiles/import-cookies/{id}` |
 | Groups | `groups` · `groups/create` · `groups/update` · `groups/delete` |
 | Proxies | `proxies` · `proxies/create` · `proxies/update/{id}` · `proxies/delete/{id}` · `proxies/assign` · `proxies/check` |
@@ -177,7 +180,7 @@ Press **Copy the GPM Login address** in **API & MCP** and use it in the app inst
 
 - **One browser:** `browser_type` and `os_type` accept `1` only, and all profiles use the installed Chromium version.
 - **Groups** have no separate id. Their name is their id, and they are listed by name.
-- **Not offered yet:** `custom_user_agent`, `task_bar_title`, `fixed_webrtc_public_ip`, `port_protect`, `timezone`, `fixed_language` and `bypass_proxy_extensions`. The same is true for `geolocation_mode` other than 2 and `webrtc_mode` 2 and 4. A call that uses one of them is refused and says so.
+- **Not offered:** `custom_user_agent`, because a name that differs from the real browser is easy to notice, `bypass_proxy_extensions`, because it would show the IP of your PC, and `task_bar_title`, because LocalMized numbers the taskbar icons itself. A call that uses one of them is refused and says so.
 - **`webrtc_mode` 3** (Real) never shows the IP of your PC behind a proxy. WebRTC then shows no IP.
 - **`profiles/request/{id}`** reads the cookies at that moment. It returns redirects without following them and does not save new cookies. A website can tell such a request from one sent by a browser.
 
@@ -189,7 +192,7 @@ Press **Copy the GPM Login address** in **API & MCP** and use it in the app inst
 
 - **Does it cost money?** No. LocalMized is free.
 - **Which Windows do I need?** 64-bit Windows. It is tested on Windows 11.
-- **How do I get a new version?** Download it from [Releases](https://github.com/centralnguy3n/LocalMized/releases) and run it. LocalMized does not update itself. To be told by GitHub, choose **Watch**, **Custom**, then **Releases**.
+- **How do I get a new version?** From version 3.3.1 on, press **Updates** at the top right, then **Update**. LocalMized downloads the new version, checks it, closes and opens again. Open profiles stay open. Older versions: download it from [Releases](https://github.com/centralnguy3n/LocalMized/releases) and run it.
 - **Is it open source?** No. This repository holds the installer, the documentation and the issue tracker. The source code is not public.
 - **Where is my data?** On your PC, in `%LOCALAPPDATA%\LocalMized`, or in the install folder if you chose your own. Nothing is sent to the author.
 - **Can I change the folder later?** An update stays in the same folder. To move only the profiles, open **Settings**, **Data & connection**, **Move to another folder**.
