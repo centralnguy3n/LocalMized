@@ -11,7 +11,7 @@
 
 <p align="center">
   <a href="https://github.com/centralnguy3n/LocalMized/releases/latest"><img alt="Windows x64" src="https://img.shields.io/badge/Windows-x64-D97757?style=flat-square&labelColor=27272A"></a>
-  <a href="https://github.com/centralnguy3n/LocalMized/releases"><img alt="Latest version" src="https://img.shields.io/badge/version-3.3.1%20Beta-D97757?style=flat-square&labelColor=27272A"></a>
+  <a href="https://github.com/centralnguy3n/LocalMized/releases"><img alt="Latest version" src="https://img.shields.io/badge/version-3.3.2%20Beta-D97757?style=flat-square&labelColor=27272A"></a>
   <a href="LICENSE"><img alt="Free to use" src="https://img.shields.io/badge/price-free-D97757?style=flat-square&labelColor=27272A"></a>
   <a href="#api-and-mcp"><img alt="Local API and MCP" src="https://img.shields.io/badge/automation-API%20%2B%20MCP-D97757?style=flat-square&labelColor=27272A"></a>
   <a href="https://github.com/centralnguy3n/LocalMized/discussions"><img alt="Discussions" src="https://img.shields.io/badge/community-Discussions-D97757?style=flat-square&labelColor=27272A"></a>
@@ -70,7 +70,7 @@
 
 <p align="center">
   Create, open and control profiles from your own scripts, or let <b>Claude Code</b>, <b>Codex</b> and other MCP apps do it.<br>
-  35 API addresses and 46 MCP tools, only on your PC by default and always behind an access token.
+  38 API addresses and 49 MCP tools, only on your PC by default and always behind an access token.
 </p>
 
 <p align="center">
@@ -101,6 +101,7 @@
 
 - **Many at once:** create profiles from a list or from rows copied from Excel, edit names, proxies, tags and notes together, and place the open windows side by side.
 - **From GPM Login:** import the names, proxies, groups and notes of your profiles.
+- **Sync actions:** what you do in one profile is repeated in others, by the element on the page and not by its position.
 - **Extensions:** add them from the Chrome Web Store, a `.crx` or `.zip` file, or a folder, for all profiles or only some.
 - **Cookies:** import and export JSON, and import the Netscape format.
 - **Recycle Bin:** deleted profiles can be restored.
@@ -113,14 +114,14 @@
 
 | | |
 |---|---|
-| **Version** | 3.3.1 Beta |
+| **Version** | 3.3.2 Beta |
 | **Build date** | 30 December 2026 |
 | **System** | Windows 64-bit, tested on Windows 11 |
 | **Installer** | `LocalMized.exe`, 14.5 MB |
 | **Disk space** | About 25 MB for LocalMized and 790 MB for Chromium, plus your profiles |
 | **Browser** | LocalMized build of Chromium 160.0.8195.45, from the [Releases](https://github.com/centralnguy3n/LocalMized/releases/tag/core) of this repository |
 | **Proxies** | HTTP, HTTPS, SOCKS5 |
-| **Automation** | 35 API addresses, 46 MCP tools |
+| **Automation** | 38 API addresses, 49 MCP tools |
 | **Encryption of exported files** | XChaCha20-Poly1305, with a key made from your password (PBKDF2, 600,000 rounds) |
 | **Activity log** | Kept for 15 days on your PC |
 | **Price** | Free |
@@ -162,10 +163,10 @@ All addresses run locally, on your own PC, and start with `http://localhost:9695
 |---|---|
 | Profiles | `profiles` · `profiles/{id}` · `profiles/create` · `profiles/update/{id}` · `profiles/clone/{id}` · `profiles/delete/{id}` · `profiles/restore/{id}` |
 | Run | `profiles/start/{id}` · `profiles/stop/{id}` · `profiles/request/{id}` · `profiles/clear-cache/{id}` |
-| Windows | `windows/arrange` · `windows/show/{id}` |
+| Windows | `windows/arrange` · `windows/show/{id}` · `sync/start` · `sync/stop` |
 | Cookies | `profiles/export-cookies/{id}` · `profiles/import-cookies/{id}` |
 | Groups | `groups` · `groups/create` · `groups/update` · `groups/delete` |
-| Proxies | `proxies` · `proxies/create` · `proxies/update/{id}` · `proxies/delete/{id}` · `proxies/assign` · `proxies/check` |
+| Proxies | `proxies` · `proxies/create` · `proxies/update/{id}` · `proxies/change-ip/{id}` · `proxies/delete/{id}` · `proxies/assign` · `proxies/check` |
 | Extensions | `extensions` · `extensions/create` · `extensions/update-state/{id}` · `extensions/delete/{id}` |
 | Browser | `browsers/versions` · `browsers/update` · `tabs/{id}` · `navigate/{id}` · `screenshot/{id}` |
 | Log | `logs` |
