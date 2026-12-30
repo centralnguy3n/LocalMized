@@ -11,7 +11,7 @@
 
 <p align="center">
   <a href="https://github.com/centralnguy3n/LocalMized/releases/latest"><img alt="Windows x64" src="https://img.shields.io/badge/Windows-x64-D97757?style=flat-square&labelColor=27272A"></a>
-  <a href="https://github.com/centralnguy3n/LocalMized/releases"><img alt="Latest version" src="https://img.shields.io/badge/version-3.2.9%20Beta-D97757?style=flat-square&labelColor=27272A"></a>
+  <a href="https://github.com/centralnguy3n/LocalMized/releases"><img alt="Latest version" src="https://img.shields.io/badge/version-3.3.0%20Beta-D97757?style=flat-square&labelColor=27272A"></a>
   <a href="LICENSE"><img alt="Free to use" src="https://img.shields.io/badge/price-free-D97757?style=flat-square&labelColor=27272A"></a>
   <a href="#api-and-mcp"><img alt="Local API and MCP" src="https://img.shields.io/badge/automation-API%20%2B%20MCP-D97757?style=flat-square&labelColor=27272A"></a>
   <a href="https://github.com/centralnguy3n/LocalMized/discussions"><img alt="Discussions" src="https://img.shields.io/badge/community-Discussions-D97757?style=flat-square&labelColor=27272A"></a>
@@ -70,7 +70,7 @@
 
 <p align="center">
   Create, open and control profiles from your own scripts, or let <b>Claude Code</b>, <b>Codex</b> and other MCP apps do it.<br>
-  31 API addresses and 40 MCP tools, only on your PC by default and always behind an access token.
+  33 API addresses and 42 MCP tools, only on your PC by default and always behind an access token.
 </p>
 
 <p align="center">
@@ -111,14 +111,14 @@
 
 | | |
 |---|---|
-| **Version** | 3.2.9 Beta |
+| **Version** | 3.3.0 Beta |
 | **Build date** | 30 December 2026 |
 | **System** | Windows 64-bit, tested on Windows 11 |
 | **Installer** | `LocalMized.exe`, 14.5 MB |
-| **Disk space** | About 25 MB for LocalMized and 770 MB for Chromium, plus your profiles |
+| **Disk space** | About 25 MB for LocalMized and 790 MB for Chromium, plus your profiles |
 | **Browser** | LocalMized build of Chromium 160.0.8195.45, from the [Releases](https://github.com/centralnguy3n/LocalMized/releases/tag/core) of this repository |
 | **Proxies** | HTTP, HTTPS, SOCKS5 |
-| **Automation** | 31 API addresses, 40 MCP tools |
+| **Automation** | 33 API addresses, 42 MCP tools |
 | **Encryption of exported files** | XChaCha20-Poly1305, with a key made from your password (PBKDF2, 600,000 rounds) |
 | **Activity log** | Kept for 15 days on your PC |
 | **Price** | Free |
@@ -159,13 +159,27 @@ All addresses run locally, on your own PC, and start with `http://localhost:9695
 | Area | Addresses |
 |---|---|
 | Profiles | `profiles` · `profiles/{id}` · `profiles/create` · `profiles/update/{id}` · `profiles/clone/{id}` · `profiles/delete/{id}` · `profiles/restore/{id}` |
-| Run | `profiles/start/{id}` · `profiles/stop/{id}` · `profiles/clear-cache/{id}` |
+| Run | `profiles/start/{id}` · `profiles/stop/{id}` · `profiles/request/{id}` · `profiles/clear-cache/{id}` |
 | Cookies | `profiles/export-cookies/{id}` · `profiles/import-cookies/{id}` |
 | Groups | `groups` · `groups/create` · `groups/update` · `groups/delete` |
-| Proxies | `proxies` · `proxies/create` · `proxies/delete/{id}` · `proxies/assign` · `proxies/check` |
+| Proxies | `proxies` · `proxies/create` · `proxies/update/{id}` · `proxies/delete/{id}` · `proxies/assign` · `proxies/check` |
 | Extensions | `extensions` · `extensions/create` · `extensions/update-state/{id}` · `extensions/delete/{id}` |
 | Browser | `browsers/versions` · `browsers/update` · `tabs/{id}` · `navigate/{id}` · `screenshot/{id}` |
 | Log | `logs` |
+
+</details>
+
+<details>
+<summary><b>Apps made for GPM Login</b></summary>
+<br>
+
+Press **Copy the GPM Login address** in **API & MCP** and use it in the app instead of `http://localhost:9495/api/v1`. It answers every call of the [GPM Login Global API](https://api-docs.gpmloginapp.com/) in the same form, only on your own PC. The address holds a secret key and its answers show proxy accounts, so do not share it.
+
+- **One browser:** `browser_type` and `os_type` accept `1` only, and all profiles use the installed Chromium version.
+- **Groups** have no separate id. Their name is their id, and they are listed by name.
+- **Not offered yet:** `custom_user_agent`, `task_bar_title`, `fixed_webrtc_public_ip`, `port_protect`, `timezone`, `fixed_language` and `bypass_proxy_extensions`. The same is true for `geolocation_mode` other than 2 and `webrtc_mode` 2 and 4. A call that uses one of them is refused and says so.
+- **`webrtc_mode` 3** (Real) never shows the IP of your PC behind a proxy. WebRTC then shows no IP.
+- **`profiles/request/{id}`** reads the cookies at that moment. It returns redirects without following them and does not save new cookies. A website can tell such a request from one sent by a browser.
 
 </details>
 
@@ -189,7 +203,7 @@ All addresses run locally, on your own PC, and start with `http://localhost:9695
 ## Privacy and security
 
 - **Kept on your PC:** the profile list, proxies and settings are protected with your Windows account.
-- **No tracking:** LocalMized sends no usage data. It connects to GitHub for Chromium, to Google for Widevine and extensions, to `ipwho.is`, `ip-api.com` or `ipinfo.io` to find the country and time zone of a connection, to the proxies you add, and to your own private server if you set one up.
+- **No tracking:** LocalMized sends no usage data. It connects to GitHub for Chromium, to Google for Widevine, chromedriver and extensions, to `ipwho.is`, `ip-api.com` or `ipinfo.io` to find the country and time zone of a connection, to the proxies you add, and to your own private server if you set one up.
 - **Keep secrets private:** never post cookies, proxy accounts, exported profiles or your access token in an issue.
 - **Found a security problem?** Report it privately as described in [SECURITY.md](SECURITY.md).
 
