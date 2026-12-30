@@ -1,0 +1,75 @@
+name: core
+on:
+  schedule:
+    - cron: '47 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: core
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+      SOURCE: centralnguy3n/localmized-core
+      NAME: centralnguy3n
+      EMAIL: 322431684+centralnguy3n@users.noreply.github.com
+    steps:
+      - uses: actions/checkout@v7
+      - id: find
+        name: Look for a newer finished build
+        shell: bash
+        run: |
+          gh release download core --pattern core.json
+          published=$(jq -r '.version | sub("\\.[0-9]+$"; "")' core.json)
+          version=$(gh api "repos/$SOURCE/contents/version.json" -H 'Accept: application/vnd.github.raw' | jq -r .version)
+          echo "Published: $published. Current: $version."
+          if [ "$published" = "$version" ] || [ "$(printf '%s\n' "$published" "$version" | sort -V | tail -1)" = "$published" ]; then exit; fi
+          for run in $(gh api "repos/$SOURCE/actions/workflows/core.yml/runs?status=success&per_page=30" --jq '.workflow_runs[] | "\(.id):\(.head_sha)"'); do
+            built=$(gh api "repos/$SOURCE/contents/version.json?ref=${run#*:}" -H 'Accept: application/vnd.github.raw' | jq -r .version)
+            place=$(gh api "repos/$SOURCE/compare/main...${run#*:}" --jq .status)
+            if [ "$built" = "$version" ] && [[ "$place" =~ ^(behind|identical)$ ]]; then
+              printf 'version=%s\nrun=%s\n' "$version" "${run%%:*}" >> "$GITHUB_OUTPUT"
+              exit
+            fi
+          done
+          echo "::error::No finished build of Chromium $version was found."
+          exit 1
+      - name: Publish it
+        if: steps.find.outputs.run
+        shell: bash
+        env:
+          VERSION: ${{ steps.find.outputs.version }}
+          RUN: ${{ steps.find.outputs.run }}
+        run: |
+          file="chromium-$VERSION.1.zip"
+          old=$(gh release view core --json assets --jq '.assets[].name | select(startswith("chromium-"))')
+          gh run download "$RUN" --repo "$SOURCE" --name chromium --dir built
+          mv built/chromium.zip "$file"
+          sum=$(sha256sum "$file" | cut -d' ' -f1)
+          jq -n --arg version "$VERSION.1" --arg file "$file" --arg sha256 "$sum" '$ARGS.named' > core.json
+          gh release upload core "$file" --clobber
+          gh release upload core core.json --clobber
+          {
+            echo 'The browser core that LocalMized downloads by itself. To install LocalMized, use the [latest release](https://github.com/centralnguy3n/LocalMized/releases/latest).'
+            printf '\nChromium %s for Windows x64, revision 1.\n\nSHA-256 of `%s`:\n\n```text\n%s\n```\n' "$VERSION" "$file" "$sum"
+          } > notes.md
+          gh release edit core --title "Chromium core $VERSION.1" --notes-file notes.md
+          for name in $old; do
+            [ "$name" = "$file" ] || gh release delete-asset core "$name" --yes
+          done
+      - name: Name the version in the README
+        if: steps.find.outputs.run
+        shell: bash
+        env:
+          VERSION: ${{ steps.find.outputs.version }}
+        run: |
+          sed -i -E "s/(LocalMized build of Chromium )[0-9.]+[0-9]/\1$VERSION/" README.md
+          grep -q "LocalMized build of Chromium $VERSION," README.md
+          git -c user.name="$NAME" -c user.email="$EMAIL" commit --quiet --message "Use Chromium $VERSION" README.md
+          git push --quiet
